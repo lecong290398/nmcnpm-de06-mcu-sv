@@ -15,6 +15,32 @@ public static class DuLieuMau
         await NapTaiKhoanAsync(db);
         await NapHocSinhLopAsync(db);
         await NapGhiDanhAsync(db);
+        await NapDiemDanhAsync(db);
+    }
+
+    /// <summary>Điểm danh mẫu cho các buổi học trong 6 tuần trước (không gồm hôm nay), vắng ngẫu nhiên khoảng 8%.</summary>
+    private static async Task NapDiemDanhAsync(SvDbContext db)
+    {
+        if (await db.DiemDanhs.AnyAsync()) return;
+        var rd = new Random(12);
+        var homNay = DateOnly.FromDateTime(DateTime.Today);
+        var lops = await db.LopHocs.Include(l => l.LichHocs).Where(l => l.TrangThai == TrangThaiLop.DangMo).ToListAsync();
+        foreach (var lop in lops)
+        {
+            var hss = await db.GhiDanhs.Where(g => g.LopHocId == lop.Id && g.TrangThai == TrangThaiGhiDanh.DangHoc).Select(g => g.HocSinhId).ToListAsync();
+            for (var ngay = homNay.AddDays(-42); ngay < homNay; ngay = ngay.AddDays(1))
+            {
+                if (lop.LichHocs.All(c => c.Thu != LichHoc.ThuCua(ngay))) continue;
+                foreach (var hs in hss)
+                {
+                    var vang = rd.NextDouble() < (hs % 7 == 0 ? 0.3 : 0.06);   // vài học sinh hay vắng hơn để báo cáo có ý nghĩa
+                    db.DiemDanhs.Add(new DiemDanh { LopHocId = lop.Id, HocSinhId = hs, Ngay = ngay, CoMat = !vang,
+                        GhiChu = vang && rd.Next(3) == 0 ? "Phụ huynh xin phép" : "", NguoiDiemDanhId = lop.GiaoVienId,
+                        ThoiGianCapNhat = ngay.ToDateTime(new TimeOnly(19, 0)) });
+                }
+            }
+        }
+        await db.SaveChangesAsync();
     }
 
     /// <summary>Xếp học sinh mẫu vào lớp đúng khối. Lớp L12A được xếp đầy để thử quy tắc sĩ số.</summary>

@@ -15,6 +15,7 @@ public interface ISvDb
     DbSet<LopHoc> LopHocs { get; }
     DbSet<LichHoc> LichHocs { get; }
     DbSet<GhiDanh> GhiDanhs { get; }
+    DbSet<DiemDanh> DiemDanhs { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 }

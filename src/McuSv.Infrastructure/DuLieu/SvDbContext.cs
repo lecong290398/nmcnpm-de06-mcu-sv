@@ -12,6 +12,7 @@ public class SvDbContext(DbContextOptions<SvDbContext> options) : DbContext(opti
     public DbSet<LopHoc> LopHocs => Set<LopHoc>();
     public DbSet<LichHoc> LichHocs => Set<LichHoc>();
     public DbSet<GhiDanh> GhiDanhs => Set<GhiDanh>();
+    public DbSet<DiemDanh> DiemDanhs => Set<DiemDanh>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -80,6 +81,18 @@ public class SvDbContext(DbContextOptions<SvDbContext> options) : DbContext(opti
             e.HasIndex(x => new { x.HocSinhId, x.LopHocId }).IsUnique().HasFilter("[TrangThai] = 'DangHoc'")
              .HasDatabaseName("UX_GhiDanh_DangHoc");
             e.HasIndex(x => new { x.LopHocId, x.TrangThai });
+        });
+
+        b.Entity<DiemDanh>(e =>
+        {
+            e.ToTable("DiemDanh");
+            e.Property(x => x.GhiChu).HasMaxLength(200);
+            e.HasOne<LopHoc>().WithMany().HasForeignKey(x => x.LopHocId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(x => x.HocSinh).WithMany().HasForeignKey(x => x.HocSinhId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiDiemDanhId).OnDelete(DeleteBehavior.Restrict);
+            // Một học sinh chỉ có một kết quả cho mỗi buổi học
+            e.HasIndex(x => new { x.LopHocId, x.Ngay, x.HocSinhId }).IsUnique();
+            e.HasIndex(x => new { x.HocSinhId, x.Ngay });
         });
     }
 }

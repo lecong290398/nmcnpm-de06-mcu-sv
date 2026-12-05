@@ -8,6 +8,8 @@ export const routes = [
   { path: '/hoc-sinh', component: () => import('./views/HocSinh.vue'), meta: { tieuDe: 'Hồ sơ học sinh', menu: 'Học sinh', icon: 'hocsinh', vaiTro: ['QuanTri'] } },
   { path: '/lop-hoc', component: () => import('./views/LopHoc.vue'), meta: { tieuDe: 'Lớp học', menu: 'Lớp học', icon: 'lop', vaiTro: ['QuanTri', 'GiaoVien'] } },
   { path: '/lop-hoc/:id', component: () => import('./views/LopChiTiet.vue'), meta: { tieuDe: 'Chi tiết lớp học', vaiTro: ['QuanTri', 'GiaoVien'], menuCha: '/lop-hoc' } },
+  { path: '/diem-danh', component: () => import('./views/DiemDanh.vue'), meta: { tieuDe: 'Điểm danh', menu: 'Điểm danh', icon: 'diemdanh', vaiTro: ['QuanTri', 'GiaoVien'] } },
+  { path: '/bao-cao', component: () => import('./views/BaoCao.vue'), meta: { tieuDe: 'Báo cáo chuyên cần', menu: 'Báo cáo', icon: 'baocao', vaiTro: ['QuanTri', 'GiaoVien'] } },
   { path: '/nhat-ky', component: () => import('./views/NhatKy.vue'), meta: { tieuDe: 'Nhật ký thao tác', menu: 'Nhật ký', icon: 'nhatky', vaiTro: ['QuanTri'] } },
   { path: '/:pathMatch(.*)*', component: () => import('./views/KhongTimThay.vue'), meta: { tieuDe: 'Không tìm thấy', vaiTro: ['QuanTri', 'GiaoVien', 'HocSinh'] } }
 ]
