@@ -57,8 +57,9 @@ public class LopHocService(ISvDb db, IDongHo dongHo, NhatKyService nhatKy)
         return null;
     }
 
-    /// <summary>Số học sinh đang học trong lớp. Increment 3 (ghi danh) sẽ cài đặt thật.</summary>
-    public virtual Task<int> DemSiSoAsync(int lopId) => Task.FromResult(0);
+    /// <summary>Số học sinh đang học trong lớp (số ghi danh ở trạng thái Đang học).</summary>
+    public Task<int> DemSiSoAsync(int lopId) =>
+        db.GhiDanhs.CountAsync(g => g.LopHocId == lopId && g.TrangThai == TrangThaiGhiDanh.DangHoc);
 
     /// <summary>Danh sách lớp. Giáo viên chỉ thấy lớp mình phụ trách.</summary>
     public async Task<List<LopHocDong>> DanhSachAsync(NguoiDungHienTai nd, TrangThaiLop? trangThai = null)
@@ -119,6 +120,15 @@ public class LopHocService(ISvDb db, IDongHo dongHo, NhatKyService nhatKy)
         if (moi == TrangThaiLop.Nhap) return KetQua.That("Không thể đưa lớp về trạng thái nháp.");
         var cu = l.TrangThai;
         l.TrangThai = moi;
+        if (moi == TrangThaiLop.DaDong)
+        {
+            // Đóng lớp: học sinh đang học được ghi nhận là đã hoàn thành khóa
+            foreach (var gd in await db.GhiDanhs.Where(g => g.LopHocId == id && g.TrangThai == TrangThaiGhiDanh.DangHoc).ToListAsync())
+            {
+                gd.TrangThai = TrangThaiGhiDanh.HoanThanh;
+                gd.NgayKetThuc = dongHo.HomNay;
+            }
+        }
         nhatKy.Ghi(nd, "Đổi trạng thái", "Lớp học", $"{l.MaLop}: {TenTrangThai(cu)} sang {TenTrangThai(moi)}");
         await db.SaveChangesAsync();
         return KetQua.Ok();

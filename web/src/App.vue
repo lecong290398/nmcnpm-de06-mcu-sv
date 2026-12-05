@@ -32,7 +32,7 @@ onMounted(() => {
     <aside class="thanh-ben">
       <div class="logo"><span class="logo-o">SV</span><div><b>MCU-SV</b><small>Quản lý học sinh</small></div></div>
       <nav>
-        <router-link v-for="m in menu" :key="m.path" :to="m.path" class="muc-menu" :class="{ 'dang-chon': route.path === m.path }">
+        <router-link v-for="m in menu" :key="m.path" :to="m.path" class="muc-menu" :class="{ 'dang-chon': route.path === m.path || route.meta.menuCha === m.path }">
           <Icon :ten="m.meta.icon" /> <span>{{ m.meta.menu }}</span>
         </router-link>
       </nav>
@@ -53,7 +53,7 @@ onMounted(() => {
 
     <!-- Thanh menu dưới cùng khi dùng điện thoại -->
     <nav class="menu-duoi">
-      <router-link v-for="m in menu" :key="m.path" :to="m.path" :class="{ 'dang-chon': route.path === m.path }">
+      <router-link v-for="m in menu" :key="m.path" :to="m.path" :class="{ 'dang-chon': route.path === m.path || route.meta.menuCha === m.path }">
         <Icon :ten="m.meta.icon" :size="22" /><span>{{ m.meta.menu }}</span>
       </router-link>
     </nav>

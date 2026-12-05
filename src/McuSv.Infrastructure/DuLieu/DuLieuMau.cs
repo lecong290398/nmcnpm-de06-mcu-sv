@@ -14,6 +14,24 @@ public static class DuLieuMau
     {
         await NapTaiKhoanAsync(db);
         await NapHocSinhLopAsync(db);
+        await NapGhiDanhAsync(db);
+    }
+
+    /// <summary>Xếp học sinh mẫu vào lớp đúng khối. Lớp L12A được xếp đầy để thử quy tắc sĩ số.</summary>
+    private static async Task NapGhiDanhAsync(SvDbContext db)
+    {
+        if (await db.GhiDanhs.AnyAsync()) return;
+        var batDau = DateOnly.FromDateTime(DateTime.Today).AddDays(-60);
+        var lops = await db.LopHocs.Where(l => l.TrangThai == TrangThaiLop.DangMo).ToListAsync();
+        foreach (var lop in lops)
+        {
+            var soLuong = lop.MaLop switch { "L10A" => 12, "L11A" => 10, _ => lop.SiSoToiDa };
+            var hss = await db.HocSinhs.Where(h => h.Khoi == lop.Khoi && h.TrangThai == TrangThaiHocSinh.DangHoc && !h.DaXoa)
+                                       .OrderBy(h => h.MaHocSinh).Take(soLuong).ToListAsync();
+            foreach (var h in hss)
+                db.GhiDanhs.Add(new GhiDanh { HocSinhId = h.Id, LopHocId = lop.Id, NgayGhiDanh = batDau, TrangThai = TrangThaiGhiDanh.DangHoc });
+        }
+        await db.SaveChangesAsync();
     }
 
     private static async Task NapTaiKhoanAsync(SvDbContext db)

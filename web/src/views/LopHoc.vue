@@ -55,6 +55,7 @@ const phanTram = (l) => Math.min(100, Math.round(l.siSoHienTai * 100 / l.siSoToi
         <small>{{ l.siSoHienTai }}/{{ l.siSoToiDa }} học sinh</small>
       </div>
       <div class="hanh-dong">
+        <router-link :to="`/lop-hoc/${l.id}`" class="nut nho chinh">Xem lớp</router-link>
         <template v-if="laQuanTri">
           <button class="nut nho" @click="dangSua = l"><Icon ten="sua" :size="16" /> Sửa</button>
           <button v-if="l.trangThai === 'Nhap' || l.trangThai === 'TamDung'" class="nut nho" @click="doiTrangThai(l, 'DangMo')">Mở lớp</button>

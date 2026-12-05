@@ -50,6 +50,7 @@ app.UseAuthorization();
 
 app.MapXacThuc();
 app.MapHocSinhLop();
+app.MapGhiDanh();
 
 // Trang web (Vue) đã build nằm trong wwwroot; mọi đường dẫn không phải /api trả về index.html
 app.MapFallback("/api/{**duongDan}", () => Results.NotFound(new { loi = "Không tìm thấy chức năng." }));

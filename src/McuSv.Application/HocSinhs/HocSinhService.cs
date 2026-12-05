@@ -121,6 +121,12 @@ public partial class HocSinhService(ISvDb db, IDongHo dongHo, NhatKyService nhat
         hs.TrangThai = TrangThaiHocSinh.NghiHoc;
         foreach (var tk in await db.NguoiDungs.Where(n => n.HocSinhId == id).ToListAsync())
             tk.BiKhoa = true;
+        // Kết thúc các ghi danh đang học để giải phóng chỗ trong lớp
+        foreach (var gd in await db.GhiDanhs.Where(g => g.HocSinhId == id && g.TrangThai == TrangThaiGhiDanh.DangHoc).ToListAsync())
+        {
+            gd.TrangThai = TrangThaiGhiDanh.DaNghi;
+            gd.NgayKetThuc = dongHo.HomNay;
+        }
         nhatKy.Ghi(nd, "Xóa", "Học sinh", $"{hs.MaHocSinh} – {hs.HoTen}");
         await db.SaveChangesAsync();
         return KetQua.Ok();

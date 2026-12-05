@@ -16,6 +16,7 @@ public static class DependencyInjection
         services.AddScoped<XacThucService>();
         services.AddScoped<HocSinhService>();
         services.AddScoped<LopHocService>();
+        services.AddScoped<GhiDanhs.GhiDanhService>();
         return services;
     }
 }

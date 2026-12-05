@@ -22,6 +22,43 @@ namespace McuSv.Infrastructure.DuLieu.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("McuSv.Domain.GhiDanh", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("HocSinhId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LopHocId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("NgayGhiDanh")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("NgayKetThuc")
+                        .HasColumnType("date");
+
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HocSinhId", "LopHocId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_GhiDanh_DangHoc")
+                        .HasFilter("[TrangThai] = 'DangHoc'");
+
+                    b.HasIndex("LopHocId", "TrangThai");
+
+                    b.ToTable("GhiDanh", (string)null);
+                });
+
             modelBuilder.Entity("McuSv.Domain.HocSinh", b =>
                 {
                     b.Property<int>("Id")
@@ -263,6 +300,25 @@ namespace McuSv.Infrastructure.DuLieu.Migrations
                     b.HasIndex("ThoiGian");
 
                     b.ToTable("NhatKy", (string)null);
+                });
+
+            modelBuilder.Entity("McuSv.Domain.GhiDanh", b =>
+                {
+                    b.HasOne("McuSv.Domain.HocSinh", "HocSinh")
+                        .WithMany()
+                        .HasForeignKey("HocSinhId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("McuSv.Domain.LopHoc", "LopHoc")
+                        .WithMany()
+                        .HasForeignKey("LopHocId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("HocSinh");
+
+                    b.Navigation("LopHoc");
                 });
 
             modelBuilder.Entity("McuSv.Domain.LichHoc", b =>
