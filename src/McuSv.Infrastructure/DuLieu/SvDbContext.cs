@@ -8,6 +8,9 @@ public class SvDbContext(DbContextOptions<SvDbContext> options) : DbContext(opti
 {
     public DbSet<NguoiDung> NguoiDungs => Set<NguoiDung>();
     public DbSet<NhatKy> NhatKys => Set<NhatKy>();
+    public DbSet<HocSinh> HocSinhs => Set<HocSinh>();
+    public DbSet<LopHoc> LopHocs => Set<LopHoc>();
+    public DbSet<LichHoc> LichHocs => Set<LichHoc>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -19,6 +22,7 @@ public class SvDbContext(DbContextOptions<SvDbContext> options) : DbContext(opti
             e.Property(x => x.HoTen).HasMaxLength(100).IsRequired();
             e.Property(x => x.MatKhauHash).HasMaxLength(200).IsRequired();
             e.Property(x => x.VaiTro).HasConversion<string>().HasMaxLength(20);
+            e.HasOne<HocSinh>().WithMany().HasForeignKey(x => x.HocSinhId).OnDelete(DeleteBehavior.Restrict);
         });
 
         b.Entity<NhatKy>(e =>
@@ -29,6 +33,40 @@ public class SvDbContext(DbContextOptions<SvDbContext> options) : DbContext(opti
             e.Property(x => x.DoiTuong).HasMaxLength(50);
             e.Property(x => x.MoTa).HasMaxLength(500);
             e.HasIndex(x => x.ThoiGian);
+        });
+
+        b.Entity<HocSinh>(e =>
+        {
+            e.ToTable("HocSinh");
+            e.Property(x => x.MaHocSinh).HasMaxLength(10).IsRequired();
+            e.HasIndex(x => x.MaHocSinh).IsUnique();
+            e.Property(x => x.HoTen).HasMaxLength(100).IsRequired();
+            e.Property(x => x.GioiTinh).HasMaxLength(5);
+            e.Property(x => x.SoDienThoai).HasMaxLength(15);
+            e.Property(x => x.TenPhuHuynh).HasMaxLength(100);
+            e.Property(x => x.SdtPhuHuynh).HasMaxLength(15).IsRequired();
+            e.Property(x => x.TruongHoc).HasMaxLength(150);
+            e.Property(x => x.TrangThai).HasConversion<string>().HasMaxLength(20);
+            e.HasIndex(x => x.SdtPhuHuynh);
+        });
+
+        b.Entity<LopHoc>(e =>
+        {
+            e.ToTable("LopHoc");
+            e.Property(x => x.MaLop).HasMaxLength(20).IsRequired();
+            e.HasIndex(x => x.MaLop).IsUnique();
+            e.Property(x => x.TenLop).HasMaxLength(100).IsRequired();
+            e.Property(x => x.TrangThai).HasConversion<string>().HasMaxLength(20);
+            e.HasOne(x => x.GiaoVien).WithMany().HasForeignKey(x => x.GiaoVienId).OnDelete(DeleteBehavior.Restrict);
+            e.HasMany(x => x.LichHocs).WithOne().HasForeignKey(x => x.LopHocId).OnDelete(DeleteBehavior.Cascade);
+            e.ToTable(t => t.HasCheckConstraint("CK_LopHoc_SiSo", "[SiSoToiDa] BETWEEN 1 AND 100"));
+        });
+
+        b.Entity<LichHoc>(e =>
+        {
+            e.ToTable("LichHoc");
+            e.HasIndex(x => new { x.LopHocId, x.Thu }).IsUnique();
+            e.ToTable(t => t.HasCheckConstraint("CK_LichHoc_Gio", "[GioBatDau] < [GioKetThuc]"));
         });
     }
 }

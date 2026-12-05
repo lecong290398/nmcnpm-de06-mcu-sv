@@ -1,4 +1,6 @@
 using McuSv.Application.Chung;
+using McuSv.Application.HocSinhs;
+using McuSv.Application.LopHocs;
 using McuSv.Application.XacThuc;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,6 +14,8 @@ public static class DependencyInjection
         services.AddSingleton<IDongHo, DongHoHeThong>();
         services.AddScoped<NhatKyService>();
         services.AddScoped<XacThucService>();
+        services.AddScoped<HocSinhService>();
+        services.AddScoped<LopHocService>();
         return services;
     }
 }

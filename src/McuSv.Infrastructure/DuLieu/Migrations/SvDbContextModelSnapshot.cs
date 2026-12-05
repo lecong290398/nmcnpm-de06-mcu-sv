@@ -22,6 +22,155 @@ namespace McuSv.Infrastructure.DuLieu.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("McuSv.Domain.HocSinh", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("DaXoa")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("GioiTinh")
+                        .IsRequired()
+                        .HasMaxLength(5)
+                        .HasColumnType("nvarchar(5)");
+
+                    b.Property<string>("HoTen")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("Khoi")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MaHocSinh")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<DateOnly?>("NgaySinh")
+                        .HasColumnType("date");
+
+                    b.Property<DateTime>("NgayTao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("SdtPhuHuynh")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
+
+                    b.Property<string>("SoDienThoai")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
+
+                    b.Property<string>("TenPhuHuynh")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("TruongHoc")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MaHocSinh")
+                        .IsUnique();
+
+                    b.HasIndex("SdtPhuHuynh");
+
+                    b.ToTable("HocSinh", (string)null);
+                });
+
+            modelBuilder.Entity("McuSv.Domain.LichHoc", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<TimeOnly>("GioBatDau")
+                        .HasColumnType("time");
+
+                    b.Property<TimeOnly>("GioKetThuc")
+                        .HasColumnType("time");
+
+                    b.Property<int>("LopHocId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Thu")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LopHocId", "Thu")
+                        .IsUnique();
+
+                    b.ToTable("LichHoc", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_LichHoc_Gio", "[GioBatDau] < [GioKetThuc]");
+                        });
+                });
+
+            modelBuilder.Entity("McuSv.Domain.LopHoc", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("GiaoVienId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Khoi")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MaLop")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("NgayTao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("SiSoToiDa")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TenLop")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GiaoVienId");
+
+                    b.HasIndex("MaLop")
+                        .IsUnique();
+
+                    b.ToTable("LopHoc", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_LopHoc_SiSo", "[SiSoToiDa] BETWEEN 1 AND 100");
+                        });
+                });
+
             modelBuilder.Entity("McuSv.Domain.NguoiDung", b =>
                 {
                     b.Property<int>("Id")
@@ -66,6 +215,8 @@ namespace McuSv.Infrastructure.DuLieu.Migrations
                         .HasColumnType("nvarchar(20)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("HocSinhId");
 
                     b.HasIndex("TenDangNhap")
                         .IsUnique();
@@ -112,6 +263,39 @@ namespace McuSv.Infrastructure.DuLieu.Migrations
                     b.HasIndex("ThoiGian");
 
                     b.ToTable("NhatKy", (string)null);
+                });
+
+            modelBuilder.Entity("McuSv.Domain.LichHoc", b =>
+                {
+                    b.HasOne("McuSv.Domain.LopHoc", null)
+                        .WithMany("LichHocs")
+                        .HasForeignKey("LopHocId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("McuSv.Domain.LopHoc", b =>
+                {
+                    b.HasOne("McuSv.Domain.NguoiDung", "GiaoVien")
+                        .WithMany()
+                        .HasForeignKey("GiaoVienId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("GiaoVien");
+                });
+
+            modelBuilder.Entity("McuSv.Domain.NguoiDung", b =>
+                {
+                    b.HasOne("McuSv.Domain.HocSinh", null)
+                        .WithMany()
+                        .HasForeignKey("HocSinhId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("McuSv.Domain.LopHoc", b =>
+                {
+                    b.Navigation("LichHocs");
                 });
 #pragma warning restore 612, 618
         }

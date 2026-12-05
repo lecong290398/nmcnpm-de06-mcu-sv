@@ -11,6 +11,9 @@ public interface ISvDb
 {
     DbSet<NguoiDung> NguoiDungs { get; }
     DbSet<NhatKy> NhatKys { get; }
+    DbSet<HocSinh> HocSinhs { get; }
+    DbSet<LopHoc> LopHocs { get; }
+    DbSet<LichHoc> LichHocs { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 }
