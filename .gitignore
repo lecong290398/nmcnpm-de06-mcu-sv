@@ -1,0 +1,15 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Web
+web/node_modules/
+web/dist/
+src/McuSv.Api/wwwroot/
+
+# Hệ điều hành
+Thumbs.db
+.DS_Store
