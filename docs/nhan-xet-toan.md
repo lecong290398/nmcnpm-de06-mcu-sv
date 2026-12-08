@@ -8,8 +8,9 @@
 
 - Chủ tọa buổi Inspection đặc tả yêu cầu (SRS) ngày 02/12/2026.
 - Trình bày tài liệu thiết kế trong buổi Walkthrough ngày 03/12/2026.
-- Increment 4: điểm danh theo quy tắc D1–D6, báo cáo chuyên cần, trang tổng quan.
-- Lập kế hoạch kiểm thử, thiết kế ca kiểm thử (phân vùng tương đương, giá trị biên, bảng quyết định), chạy 14 ca kiểm thử hệ thống TC-HT-01..14.
+- Increment 4: thiết kế màn hình điểm danh, báo cáo chuyên cần và viết ca kiểm thử TC-DD (phần lập trình do Công tích hợp).
+- Lập trình: thêm ô lọc "Chỉ hiện học sinh dưới 75%" trên màn hình Báo cáo chuyên cần (web/src/views/BaoCao.vue).
+
 
 ## 2. Kiểm tra lại trên máy của tôi
 
