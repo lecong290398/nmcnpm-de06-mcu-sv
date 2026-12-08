@@ -44,4 +44,10 @@ tests/McuSv.Tests       Kiểm thử đơn vị (80 ca)
 
 Xem chi tiết bằng `git log`.
 
+## Tài liệu
+
+- [HUONG_DAN_CHAY.md](HUONG_DAN_CHAY.md): cài đặt, chạy và tài khoản dùng thử.
+- [docs/quy-trinh-lam-viec.md](docs/quy-trinh-lam-viec.md): quy trình nhánh, commit, Pull Request và rà soát của nhóm.
+- [docs/nhan-xet-toan.md](docs/nhan-xet-toan.md): nhận xét và kết quả kiểm tra lại của Thái Phúc Toàn.
+
 Cách chạy và tài khoản dùng thử: xem [HUONG_DAN_CHAY.md](HUONG_DAN_CHAY.md).
