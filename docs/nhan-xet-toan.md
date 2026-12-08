@@ -1,18 +1,34 @@
 # Nhận xét và kiểm tra lại – Thái Phúc Toàn
 
-Ngày: [ngày viết, ví dụ 08/12/2026]
-Vai trò trong nhóm: Thiết kế, kiểm thử (DT)
+- Mã sinh viên: 24C1002H0970
+- Vai trò: Thiết kế, kiểm thử (DT)
+- Ngày viết: 08/12/2026
 
 ## 1. Phần tôi phụ trách
-- [Ví dụ: Increment 4, màn hình điểm danh, báo cáo chuyên cần]
-- [Ví dụ: viết các ca kiểm thử TC-DD]
 
-## 2. Kiểm tra lại
-- Cách kiểm tra: [chạy dotnet test trên máy mình / đọc lại mã và ca kiểm thử / chạy thử giao diện]
-- Kết quả: [ghi đúng kết quả mình thấy]
+- Chủ tọa buổi Inspection đặc tả yêu cầu (SRS) ngày 02/12/2026.
+- Trình bày tài liệu thiết kế trong buổi Walkthrough ngày 03/12/2026.
+- Increment 4: điểm danh theo quy tắc D1–D6, báo cáo chuyên cần, trang tổng quan.
+- Lập kế hoạch kiểm thử, thiết kế ca kiểm thử (phân vùng tương đương, giá trị biên, bảng quyết định), chạy 14 ca kiểm thử hệ thống TC-HT-01..14.
+
+## 2. Kiểm tra lại trên máy của tôi
+
+- Lấy mã nguồn mới nhất từ kho GitHub của nhóm.
+- Chạy `dotnet test`: 80/80 ca kiểm thử đạt.
+- Đọc lại Chương 4 (thiết kế) và Chương 5 (cài đặt, kiểm thử) để chuẩn bị vấn đáp.
 
 ## 3. Vấn đề đã phát hiện
-- [Lỗi hoặc điểm chưa rõ đã nêu trong buổi Inspection 02/12, và cách nhóm đã xử lý]
+
+Buổi Inspection SRS (02/12) phát hiện 7 vấn đề, tác giả đã sửa hết, tôi kiểm tra lại ngày 03/12. Ví dụ:
+
+- "Lớp đầy" chưa rõ có tính học sinh đã nghỉ không → chỉ tính học sinh đang học.
+- "Điểm danh nhanh" không đo được → đổi thành điểm danh một lớp không quá 4 thao tác (NFR-04).
+- Giáo viên sửa điểm danh không giới hạn → thêm quy tắc D5: chỉ sửa trong 7 ngày.
+
+Khi kiểm thử Increment 4, ca TC-DD-12 tính sai giá trị mong đợi (66,7% thay vì 55,6%). Đây là lỗi của ca kiểm thử, không phải lỗi chương trình; đã tính lại bằng tay và sửa.
 
 ## 4. Đề xuất cải tiến
-- [1–2 ý muốn làm thêm nếu có thời gian, ví dụ: nhắc học sinh vắng nhiều buổi]
+
+- Học sinh tự điểm danh bằng mã QR của buổi học.
+- Gửi thông báo vắng học cho phụ huynh.
+- Thêm kiểm thử giao diện tự động cho màn hình điểm danh.
